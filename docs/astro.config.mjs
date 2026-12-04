@@ -1,9 +1,12 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import docsTheme from "astro-pigment";
+import umami from "@yeskunall/astro-umami";
+
+const DOMAIN = "typed-channel.psdcoder.dev";
 
 export default defineConfig({
-  site: "https://typed-channel.psdcoder.dev",
+  site: `https://${DOMAIN}`,
   integrations: [
     docsTheme({
       project: {
@@ -33,6 +36,12 @@ export default defineConfig({
           },
         },
       },
+    }),
+    umami({
+      id: "badab5f8-b84a-4b79-b79f-bc76c837b6a4",
+      endpointUrl: "https://t.psdcoder.dev",
+      trackerScriptName: "p.js",
+      domains: [DOMAIN],
     }),
   ],
 });
